@@ -7,6 +7,18 @@ import { createSession } from "../../../../lib/auth";
 
 export async function POST(request: NextRequest) {
 try {
+if (!process.env.AUTH_SECRET) {
+  return NextResponse.json(
+    { error: "Registration service is not configured yet. Please contact the site administrator (AUTH_SECRET is missing)." },
+    { status: 503 }
+  );
+}
+if (!process.env.DATABASE_URL) {
+  return NextResponse.json(
+    { error: "Registration service cannot reach its database. Please contact the site administrator (DATABASE_URL is missing)." },
+    { status: 503 }
+  );
+}
 // Read registration details
 const body = await request.json();
 
