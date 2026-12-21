@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "../../lib/auth";
+import LogoutButton from "./logout-button";
 
 export const instant = false;
 
@@ -20,7 +21,7 @@ const modules = [
     category: "AI DESIGN",
   },
   {
-    title: "Floor Plan",
+    title: "Floor Plan Designer",
     description: "Generate intelligent floor plan recommendations.",
     icon: "📐",
     link: "/floor-plan",
@@ -87,12 +88,15 @@ export default async function Dashboard() {
             </p>
           </div>
 
-          <Link
-            href="/"
-            className="bg-[#d2a879] text-black px-5 py-2 rounded-lg font-semibold hover:bg-[#e5bd95]"
-          >
-            Home
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="bg-white/10 text-white px-5 py-2 rounded-lg font-semibold hover:bg-white/20"
+            >
+              Home
+            </Link>
+            <LogoutButton />
+          </div>
 
         </div>
       </header>
