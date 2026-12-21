@@ -1,8 +1,11 @@
+import Link from "next/link";
+
 const features = [
   {
     number: "01",
     icon: "⌂",
     title: "Exterior Design",
+    href: "/exterior",
     description:
       "Explore beautiful house elevations and discover exterior styles that match your dream home.",
   },
@@ -10,6 +13,7 @@ const features = [
     number: "02",
     icon: "▦",
     title: "Floor Plan Design",
+    href: "/floor-plans",
     description:
       "Create practical floor plans with thoughtfully designed rooms and efficient spaces.",
   },
@@ -17,6 +21,7 @@ const features = [
     number: "03",
     icon: "✧",
     title: "Interior Design",
+    href: "/interior",
     description:
       "Discover inspiring interior concepts, furniture arrangements and colour combinations.",
   },
@@ -24,6 +29,7 @@ const features = [
     number: "04",
     icon: "₹",
     title: "Budget Estimator",
+    href: "/budget",
     description:
       "Get an approximate idea of your construction and interior design expenses.",
   },
@@ -189,12 +195,12 @@ export default function Home()
                   {feature.description}
                 </p>
 
-                <a
-                  href="#get-started"
-                  className="mt-7 inline-block text-sm font-semibold text-[#a47c50]"
+                <Link
+                  href={feature.href}
+                  className="mt-7 inline-block text-sm font-semibold text-[#a47c50] transition hover:text-[#26352b]"
                 >
                   Explore More →
-                </a>
+                </Link>
               </div>
             ))}
           </div>
