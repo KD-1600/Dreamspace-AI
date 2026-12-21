@@ -13,7 +13,7 @@ const features = [
     number: "02",
     icon: "▦",
     title: "Floor Plan Design",
-    href: "/floor-plans",
+    href: "/floor-plan",
     description:
       "Create practical floor plans with thoughtfully designed rooms and efficient spaces.",
   },
@@ -62,12 +62,20 @@ export default function Home()
           </a>
         </div>
 
-        <a
-          href="#features"
-          className="rounded-full bg-[#26352b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#a47c50]"
-        >
-          Get Started →
-        </a>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/login"
+            className="rounded-full border border-[#26352b] px-5 py-3 text-sm font-semibold text-[#26352b] transition hover:bg-[#f0eee8]"
+          >
+            Sign In
+          </Link>
+          <Link
+            href="/register"
+            className="rounded-full bg-[#26352b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#a47c50]"
+          >
+            Create Account →
+          </Link>
+        </div>
       </nav>
 
       {/* HERO SECTION */}
